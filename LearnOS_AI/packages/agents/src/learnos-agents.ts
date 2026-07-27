@@ -1,0 +1,18 @@
+import { z } from "zod";
+import { StructuredAgent } from "./agent-base.js";
+
+const textItem=z.object({title:z.string().min(1),description:z.string().min(1)});
+export const careerPlannerOutputSchema=z.object({roadmap:z.object({phases:z.array(textItem)}),skillGaps:z.array(textItem),milestones:z.array(textItem)});
+export const projectGeneratorOutputSchema=z.object({projects:z.array(textItem),portfolioProjects:z.array(textItem),projectMilestones:z.array(textItem)});
+export const architectOutputSchema=z.object({architecture:z.record(z.unknown()),databaseSchema:z.record(z.unknown()),apiSpecification:z.record(z.unknown())});
+export const codexPlannerOutputSchema=z.object({tasks:z.array(textItem),sprintPlan:z.array(textItem),codexPrompts:z.array(z.object({title:z.string().min(1),prompt:z.string().min(1)}))});
+const lectureTopicSchema=z.object({heading:z.string().min(1),points:z.array(z.string().min(1)).min(1)});
+export const lectureAssistantOutputSchema=z.object({summary:z.string().min(1),notes:z.array(lectureTopicSchema).min(1),flashcards:z.array(z.object({front:z.string().min(1),back:z.string().min(1)})).min(1),quiz:z.array(z.object({question:z.string().min(1),answer:z.string().min(1),explanation:z.string().min(1)})).min(1),vivaQuestions:z.array(z.object({question:z.string().min(1),guidance:z.string().min(1)})).min(1)});
+export const interviewCoachOutputSchema=z.object({candidateBrief:z.string().min(1),talkingPoints:z.array(textItem).min(1),questions:z.array(z.object({category:z.string().min(1),question:z.string().min(1),whatGoodLooksLike:z.string().min(1),practiceGuidance:z.string().min(1)})).min(1),mockInterviewPlan:z.array(textItem).min(1)});
+
+export class CareerPlannerAgent extends StructuredAgent<z.infer<typeof careerPlannerOutputSchema>> { readonly type="CAREER_PLANNER" as const; readonly outputSchema=careerPlannerOutputSchema; readonly system="Return only JSON for a practical career roadmap, skill gaps, and milestones."; }
+export class ProjectGeneratorAgent extends StructuredAgent<z.infer<typeof projectGeneratorOutputSchema>> { readonly type="PROJECT_GENERATOR" as const; readonly outputSchema=projectGeneratorOutputSchema; readonly system="Return only JSON for executable learning and portfolio projects with milestones."; }
+export class ArchitectAgent extends StructuredAgent<z.infer<typeof architectOutputSchema>> { readonly type="ARCHITECT" as const; readonly outputSchema=architectOutputSchema; readonly system="Return only JSON for architecture, database schema, and API specification."; }
+export class CodexPlannerAgent extends StructuredAgent<z.infer<typeof codexPlannerOutputSchema>> { readonly type="CODEX_PLANNER" as const; readonly outputSchema=codexPlannerOutputSchema; readonly system="Return only JSON for tasks, sprint plan, and Codex prompts."; }
+export class LectureAssistantAgent extends StructuredAgent<z.infer<typeof lectureAssistantOutputSchema>> { readonly type="LECTURE_ASSISTANT" as const; readonly outputSchema=lectureAssistantOutputSchema; readonly system="Return only JSON for a high-signal study pack. Use the lecture material supplied in context. Create concise notes, recall-oriented flashcards, answerable quiz questions, and viva questions. Never invent source facts."; }
+export class InterviewCoachAgent extends StructuredAgent<z.infer<typeof interviewCoachOutputSchema>> { readonly type="INTERVIEW_COACH" as const; readonly outputSchema=interviewCoachOutputSchema; readonly system="Return only JSON for a rigorous interview-preparation kit grounded in the supplied workspace artifacts. Include technical and behavioral questions, what a strong answer needs, practice guidance, and a realistic mock-interview plan. Never claim the candidate did work that is not in the source material."; }

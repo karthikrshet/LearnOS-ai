@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dependencies and build output
 node_modules/
 .next/
@@ -14,3 +15,6 @@ coverage/
 .DS_Store
 *.log
 .turbo/
+=======
+.pnpm-store/
+>>>>>>> a16cf0d9df5584531e4a84cd23600b980f83607c
