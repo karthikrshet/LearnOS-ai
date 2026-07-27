@@ -1,6 +1,0 @@
-import type { AgentType } from "@learnos/domain";
-import { orchestrationInputSchema, type AgentInput, type AgentResult, type OrchestrationInput } from "./contracts.js";
-import type { AiProviderClient } from "./provider.js";
-import type { z } from "zod";
-export interface OrchestrationLineage { parentRunId:string; input:OrchestrationInput; }
-export class AgentOrchestrator { constructor(private readonly providers:ReadonlyMap<string,AiProviderClient>){} createLineage(input:unknown,parentRunId:string):OrchestrationLineage { return {parentRunId,input:orchestrationInputSchema.parse(input)}; } async run<T extends z.ZodType>(agent:AgentType, provider:string, request:{model:string;system:string;input:AgentInput;schema:T}):Promise<AgentResult<T>> { const client=this.providers.get(provider); if(!client) throw new Error(`Provider '${provider}' is not configured.`); const result=await client.generateStructuredOutput({model:request.model,system:request.system,prompt:JSON.stringify(request.input),schema:request.schema,budget:{maxInputTokens:100000,maxOutputTokens:16000,maxEstimatedCostUsd:10}}); return {agent,provider:client.provider,model:request.model,output:result.value,usage:result.usage}; } }

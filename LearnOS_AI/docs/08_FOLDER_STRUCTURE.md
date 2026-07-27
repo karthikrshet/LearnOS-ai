@@ -1,9 +1,0 @@
-learnos-ai/
-apps/web
-components
-lib
-agents
-prompts
-templates
-prisma
-docs

@@ -1,7 +1,0 @@
-.git
-.next
-node_modules
-coverage
-dist
-.env
-*.log
