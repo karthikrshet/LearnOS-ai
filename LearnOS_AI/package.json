@@ -1,0 +1,35 @@
+{
+  "name": "learnos-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Open Learning Operating System",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @learnos/web --if-present build",
+    "dev": "pnpm --filter @learnos/web --if-present dev",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @learnos/infrastructure generate",
+    "db:migrate": "pnpm --filter @learnos/infrastructure migrate",
+    "db:studio": "pnpm --filter @learnos/infrastructure studio",
+    "env:check": "pnpm --filter @learnos/config env:check"
+  },
+  "devDependencies": {
+    "@prisma/client": "6.14.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "^15.1.0",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.9",
+    "prisma": "6.14.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "8.64.0"
+  }
+}

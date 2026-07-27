@@ -1,0 +1,1 @@
+{"extends":"../../tsconfig.base.json","compilerOptions":{"baseUrl":".","paths":{"@learnos/domain":["../domain/src/index.ts"]}},"include":["src/**/*.ts","tests/**/*.ts"]}
