@@ -1,0 +1,9 @@
+import type { z } from "zod";
+import { architectOutputSchema, careerPlannerOutputSchema, codexPlannerOutputSchema, projectGeneratorOutputSchema } from "./learnos-agents.js";
+
+const items=(values:ReadonlyArray<{title:string;description:string}>):string=>values.map(value=>`- **${value.title}** — ${value.description}`).join("\n");
+export class RoadmapRenderer { render(input:z.infer<typeof careerPlannerOutputSchema>):string { const value=careerPlannerOutputSchema.parse(input); return `# Roadmap\n\n## Phases\n${items(value.roadmap.phases)}\n\n## Skill Gaps\n${items(value.skillGaps)}\n\n## Milestones\n${items(value.milestones)}\n`; } }
+export class ProjectPlanRenderer { render(input:z.infer<typeof projectGeneratorOutputSchema>):string { const value=projectGeneratorOutputSchema.parse(input); return `# Project Plan\n\n## Projects\n${items(value.projects)}\n\n## Portfolio Projects\n${items(value.portfolioProjects)}\n\n## Milestones\n${items(value.projectMilestones)}\n`; } }
+export class ArchitectureRenderer { render(input:z.infer<typeof architectOutputSchema>):string { const value=architectOutputSchema.parse(input); return `# Architecture\n\n## System Design\n\`\`\`json\n${JSON.stringify(value.architecture,null,2)}\n\`\`\`\n\n## Database Schema\n\`\`\`json\n${JSON.stringify(value.databaseSchema,null,2)}\n\`\`\`\n\n## API Specification\n\`\`\`json\n${JSON.stringify(value.apiSpecification,null,2)}\n\`\`\`\n`; } }
+export class TasksRenderer { render(input:z.infer<typeof codexPlannerOutputSchema>):string { const value=codexPlannerOutputSchema.parse(input); return `# Tasks\n\n${items(value.tasks)}\n\n## Sprint Plan\n${items(value.sprintPlan)}\n`; } }
+export class CodexPromptsRenderer { render(input:z.infer<typeof codexPlannerOutputSchema>):string { const value=codexPlannerOutputSchema.parse(input); return `# Codex Prompts\n\n${value.codexPrompts.map(prompt=>`## ${prompt.title}\n\n\`\`\`text\n${prompt.prompt}\n\`\`\``).join("\n\n")}\n`; } }

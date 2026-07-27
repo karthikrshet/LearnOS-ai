@@ -1,0 +1,11 @@
+ALTER TABLE "public"."AgentRun" ADD COLUMN "parentRunId" TEXT;
+ALTER TABLE "public"."AgentRun" ADD COLUMN "promptHash" VARCHAR(64) NOT NULL DEFAULT '';
+ALTER TABLE "public"."AgentRun" ADD COLUMN "attempt" INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE "public"."AgentRun" ADD COLUMN "budgetDecision" JSONB;
+CREATE INDEX "AgentRun_parentRunId_idx" ON "public"."AgentRun"("parentRunId");
+ALTER TABLE "public"."AgentRun" ADD CONSTRAINT "AgentRun_parentRunId_fkey" FOREIGN KEY ("parentRunId") REFERENCES "public"."AgentRun"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "public"."TokenUsageEvent" ADD COLUMN "actualCostUsd" DECIMAL(14,8);
+ALTER TABLE "public"."TokenUsageEvent" ADD COLUMN "currency" VARCHAR(3) NOT NULL DEFAULT 'USD';
+ALTER TABLE "public"."TokenUsageEvent" ADD COLUMN "providerRequestId" VARCHAR(255);
+ALTER TABLE "public"."TokenUsageEvent" ADD COLUMN "pricingVersion" VARCHAR(64);
+CREATE INDEX "TokenUsageEvent_providerRequestId_idx" ON "public"."TokenUsageEvent"("providerRequestId");

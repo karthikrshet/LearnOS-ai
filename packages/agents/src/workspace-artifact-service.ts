@@ -1,0 +1,9 @@
+import type { WorkspaceArtifactRepository } from "@learnos/infrastructure";
+import { ArchitectureRenderer, CodexPromptsRenderer, ProjectPlanRenderer, RoadmapRenderer, TasksRenderer } from "./renderers.js";
+import type { WorkspaceGeneratorService, WorkspaceGenerationInput } from "./workspace-generator-service.js";
+
+export interface PersistedWorkspaceArtifacts { workspaceId:string; artifacts:readonly {id:string;kind:string;title:string;content:string;version:number}[]; }
+export class WorkspaceArtifactService {
+  constructor(private readonly generator:WorkspaceGeneratorService,private readonly repository:WorkspaceArtifactRepository,private readonly roadmap=new RoadmapRenderer(),private readonly projects=new ProjectPlanRenderer(),private readonly architecture=new ArchitectureRenderer(),private readonly tasks=new TasksRenderer(),private readonly prompts=new CodexPromptsRenderer()) {}
+  async generateAndPersist(input:WorkspaceGenerationInput):Promise<PersistedWorkspaceArtifacts> { const result=await this.generator.generate(input); const records=await Promise.all([this.repository.create({workspaceId:input.workspaceId,kind:"ROADMAP",title:"ROADMAP.md",content:this.roadmap.render(result.roadmap)}),this.repository.create({workspaceId:input.workspaceId,kind:"PROJECT_PLAN",title:"PROJECT_PLAN.md",content:this.projects.render(result.projects)}),this.repository.create({workspaceId:input.workspaceId,kind:"ARCHITECTURE",title:"ARCHITECTURE.md",content:this.architecture.render(result.architecture)}),this.repository.create({workspaceId:input.workspaceId,kind:"TASKS",title:"TASKS.md",content:this.tasks.render({...result, sprintPlan:[], codexPrompts:result.codexPrompts})}),this.repository.create({workspaceId:input.workspaceId,kind:"CODEX_PROMPTS",title:"CODEX_PROMPTS.md",content:this.prompts.render({tasks:result.tasks,sprintPlan:[],codexPrompts:result.codexPrompts})})]); return {workspaceId:input.workspaceId,artifacts:records}; }
+}
