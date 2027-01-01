@@ -4,7 +4,7 @@ import { StructuredAgent } from "./agent-base.js";
 const textItem=z.object({title:z.string().min(1),description:z.string().min(1)});
 export const careerPlannerOutputSchema=z.object({roadmap:z.object({phases:z.array(textItem)}),skillGaps:z.array(textItem),milestones:z.array(textItem)});
 export const projectGeneratorOutputSchema=z.object({projects:z.array(textItem),portfolioProjects:z.array(textItem),projectMilestones:z.array(textItem)});
-export const architectOutputSchema=z.object({architecture:z.record(z.unknown()),databaseSchema:z.record(z.unknown()),apiSpecification:z.record(z.unknown())});
+export const architectOutputSchema=z.object({architecture:z.record(z.string(), z.unknown()),databaseSchema:z.record(z.string(), z.unknown()),apiSpecification:z.record(z.string(), z.unknown())});
 export const codexPlannerOutputSchema=z.object({tasks:z.array(textItem),sprintPlan:z.array(textItem),codexPrompts:z.array(z.object({title:z.string().min(1),prompt:z.string().min(1)}))});
 const lectureTopicSchema=z.object({heading:z.string().min(1),points:z.array(z.string().min(1)).min(1)});
 export const lectureAssistantOutputSchema=z.object({summary:z.string().min(1),notes:z.array(lectureTopicSchema).min(1),flashcards:z.array(z.object({front:z.string().min(1),back:z.string().min(1)})).min(1),quiz:z.array(z.object({question:z.string().min(1),answer:z.string().min(1),explanation:z.string().min(1)})).min(1),vivaQuestions:z.array(z.object({question:z.string().min(1),guidance:z.string().min(1)})).min(1)});
