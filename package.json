@@ -22,13 +22,13 @@
     "env:check": "pnpm --filter @learnos/config env:check"
   },
   "devDependencies": {
-    "@prisma/client": "6.14.0",
+    "@prisma/client": "6.19.3",
     "@types/node": "^22.10.2",
     "eslint": "^9.16.0",
-    "eslint-config-next": "^15.1.0",
+    "eslint-config-next": "^15.5.29",
     "prettier": "^3.4.2",
     "prettier-plugin-tailwindcss": "^0.6.9",
-    "prisma": "6.14.0",
+    "prisma": "6.19.3",
     "typescript": "^5.7.2",
     "typescript-eslint": "8.64.0"
   }
